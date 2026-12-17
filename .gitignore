@@ -21,4 +21,3 @@ env/
 
 # Comprimidos y volcados locales
 *.zip
-*.sql
