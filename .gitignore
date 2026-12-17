@@ -1,7 +1,7 @@
 # Entorno y secretos
 .env
 *.env
-!*.env.ejemplo
+!.env.example
 
 # Python y Django
 __pycache__/
