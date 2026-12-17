@@ -12,7 +12,7 @@ API RESTful desarrollada con **Django 6.0** y **Django REST Framework 3.18.3** p
 
 1. **Clonar el repositorio:**
    ```bash
-   git clone [https://github.com/Fernando242424/rutaSurAPI.git](https://github.com/Fernando242424/rutaSurAPI.git)
+   git clone https://github.com/Fernando242424/rutaSurAPI.git
    cd rutaSurAPI
    ```
 
@@ -63,6 +63,60 @@ Todos los endpoints usan barra final (`/`) y trabajan en formato JSON (`Accept: 
 | `/api/categorias/` | `GET`, `POST`, `PUT`, `PATCH`, `DELETE` | CRUD del catálogo de servicios (con estado `activa`). |
 | `/api/vehiculos/` | `GET`, `POST`, `PUT`, `PATCH`, `DELETE` | CRUD de vehículos asociados a un cliente (`ForeignKey`). |
 | `/api/ordenes/` | `GET`, `POST`, `PUT`, `PATCH`, `DELETE` | CRUD de órdenes de trabajo vinculadas a vehículo y categoría. |
+
+## Ejemplos de payload JSON
+
+**POST `/api/clientes/`**
+```json
+{
+  "rut": "12345678-5",
+  "nombre": "Cliente Demo",
+  "correo": "demo@rutasur.cl",
+  "telefono": "+56981123499"
+}
+```
+
+**POST `/api/categorias/`**
+```json
+{
+  "nombre": "Diagnóstico electrónico",
+  "descripcion": "Escaneo y diagnóstico de sistemas electrónicos",
+  "activa": true
+}
+```
+
+**POST `/api/vehiculos/`**
+```json
+{
+  "patente": "ABCD99",
+  "marca": "Toyota",
+  "modelo": "Hilux",
+  "anio": 2021,
+  "propietario": 1
+}
+```
+
+**POST `/api/ordenes/`**
+```json
+{
+  "folio": "OT-0007",
+  "vehiculo": 1,
+  "categoria": 1,
+  "diagnostico": "Revisión general de mantención preventiva",
+  "costo_total": "85000.00",
+  "estado": "INGRESADA"
+}
+```
+
+**PATCH `/api/ordenes/1/`**
+```json
+{ "estado": "FINALIZADA" }
+```
+
+**Respuesta de error (`400 Bad Request`)**
+```json
+{ "diagnostico": ["Para marcar la orden como FINALIZADA, el diagnóstico debe tener al menos 15 caracteres."] }
+```
 
 ## Reglas de negocio y validaciones (`400 Bad Request`)
 
