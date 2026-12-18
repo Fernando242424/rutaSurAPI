@@ -309,7 +309,7 @@ CREATE TABLE `taller_categoriaservicio` (
   `activa` tinyint(1) NOT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `nombre` (`nombre`)
-) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -338,7 +338,7 @@ CREATE TABLE `taller_cliente` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `rut` (`rut`),
   UNIQUE KEY `correo` (`correo`)
-) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -347,7 +347,7 @@ CREATE TABLE `taller_cliente` (
 
 LOCK TABLES `taller_cliente` WRITE;
 /*!40000 ALTER TABLE `taller_cliente` DISABLE KEYS */;
-INSERT INTO `taller_cliente` VALUES (1,'11111111-1','Fernando','fernando@rutasur.cl','+56981123401'),(2,'22222222-2','Félix','felix@rutasur.cl','+56981123402'),(3,'33333333-3','Joako','joako@rutasur.cl','+56981123403'),(4,'44444444-4','Abel','abel@rutasur.cl','+56981123404'),(5,'55555555-5','Esteban','esteban@rutasur.cl','+56981123405'),(6,'66666666-6','Diego','diego@rutasur.cl','+56981123406');
+INSERT INTO `taller_cliente` VALUES (1,'11111111-1','Fernando','fernando@rutasur.cl','+56911223344'),(2,'22222222-2','Félix','felix@rutasur.cl','+56981123402'),(3,'33333333-3','Joako','joako@rutasur.cl','+56981123403'),(4,'44444444-4','Abel','abel@rutasur.cl','+56981123404'),(5,'55555555-5','Esteban','esteban@rutasur.cl','+56981123405'),(6,'66666666-6','Diego','diego@rutasur.cl','+56981123406'),(8,'77777777-7','Prueba','prueba@prueba.cl','+569123456765'),(9,'99999999-9','ultimaEv','progra@proga.cl','+56923433443'),(10,'10101010-1','Cris','cris@cris.cl','+56912121212'),(11,'78787878-8','Jose','jose@jose.cl','+5691235123');
 /*!40000 ALTER TABLE `taller_cliente` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -373,7 +373,7 @@ CREATE TABLE `taller_ordentrabajo` (
   KEY `taller_ordentrabajo_vehiculo_id_4591ebaa_fk_taller_vehiculo_id` (`vehiculo_id`),
   CONSTRAINT `taller_ordentrabajo_categoria_id_f4c9f4b6_fk_taller_ca` FOREIGN KEY (`categoria_id`) REFERENCES `taller_categoriaservicio` (`id`),
   CONSTRAINT `taller_ordentrabajo_vehiculo_id_4591ebaa_fk_taller_vehiculo_id` FOREIGN KEY (`vehiculo_id`) REFERENCES `taller_vehiculo` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -382,7 +382,7 @@ CREATE TABLE `taller_ordentrabajo` (
 
 LOCK TABLES `taller_ordentrabajo` WRITE;
 /*!40000 ALTER TABLE `taller_ordentrabajo` DISABLE KEYS */;
-INSERT INTO `taller_ordentrabajo` VALUES (1,'OT-0001','Cambio de aceite sintético, filtro de aceite y filtro de aire',125000.00,'INGRESADA','2026-12-16 19:57:32.800860',1,1),(2,'OT-0002','Reemplazo de pastillas delanteras y rectificado de discos',180000.00,'EN_REPARACION','2026-12-16 19:57:41.403738',2,2),(3,'OT-0003','Revisión de fuga en sistema de embrague y purga',210000.00,'INGRESADA','2026-12-16 19:57:50.170448',3,3),(4,'OT-0004','Diagnóstico de carga de alternador y cambio de batería',165000.00,'FINALIZADA','2026-12-16 19:57:57.566723',4,4),(5,'OT-0005','Mantención de 40.000 km y revisión de tren delantero',195000.00,'EN_REPARACION','2026-12-16 19:58:05.396082',1,5),(6,'OT-0006','Cambio de amortiguadores traseros y alineación',240000.00,'INGRESADA','2026-12-16 19:58:15.141560',2,6);
+INSERT INTO `taller_ordentrabajo` VALUES (1,'OT-0001','Cambio de aceite sintético, filtro de aceite y filtro de aire',125000.00,'INGRESADA','2026-12-16 19:57:32.800860',1,1),(2,'OT-0002','Reemplazo de pastillas delanteras y rectificado de discos',180000.00,'EN_REPARACION','2026-12-16 19:57:41.403738',2,2),(3,'OT-0003','Revisión de fuga en sistema de embrague y purga',210000.00,'INGRESADA','2026-12-16 19:57:50.170448',3,3),(4,'OT-0004','Diagnóstico de carga de alternador y cambio de batería',165000.00,'FINALIZADA','2026-12-16 19:57:57.566723',4,4),(5,'OT-0005','Mantención de 40.000 km y revisión de tren delantero',195000.00,'EN_REPARACION','2026-12-16 19:58:05.396082',1,5),(6,'OT-0006','Cambio de amortiguadores traseros y alineación',240000.00,'INGRESADA','2026-12-16 19:58:15.141560',2,6),(7,'OT-ERR-CAT','Intento en categoría inactiva',50000.00,'INGRESADA','2026-12-16 21:56:56.109641',3,1),(9,'OT-0007','Revision general de mantencion preventiva',85000.00,'INGRESADA','2026-12-18 14:50:34.660986',1,4);
 /*!40000 ALTER TABLE `taller_ordentrabajo` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -404,7 +404,7 @@ CREATE TABLE `taller_vehiculo` (
   UNIQUE KEY `patente` (`patente`),
   KEY `taller_vehiculo_propietario_id_ee19cc76_fk_taller_cliente_id` (`propietario_id`),
   CONSTRAINT `taller_vehiculo_propietario_id_ee19cc76_fk_taller_cliente_id` FOREIGN KEY (`propietario_id`) REFERENCES `taller_cliente` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -413,9 +413,13 @@ CREATE TABLE `taller_vehiculo` (
 
 LOCK TABLES `taller_vehiculo` WRITE;
 /*!40000 ALTER TABLE `taller_vehiculo` DISABLE KEYS */;
-INSERT INTO `taller_vehiculo` VALUES (1,'ABCD12','Toyota','Hilux',2021,1),(2,'EFGH34','Nissan','NP300',2020,2),(3,'IJKL56','Hyundai','Porter',2022,3),(4,'MNOP78','Mitsubishi','L200',2019,4),(5,'QRST90','Chevrolet','D-Max',2023,5),(6,'UVWX11','Ford','Ranger',2021,6);
+INSERT INTO `taller_vehiculo` VALUES (1,'ABCD12','Toyota','Hilux',2021,1),(2,'EFGH34','Nissan','NP300',2020,2),(3,'IJKL56','Hyundai','Porter',2022,3),(4,'MNOP78','Mitsubishi','L200',2019,4),(5,'QRST90','Chevrolet','D-Max',2023,5),(6,'UVWX11','Ford','Ranger',2021,6),(10,'PA1234','Lamborghini','Aventador',2022,11);
 /*!40000 ALTER TABLE `taller_vehiculo` ENABLE KEYS */;
 UNLOCK TABLES;
+
+--
+-- Dumping routines for database 'rutasur'
+--
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
@@ -426,4 +430,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-16 17:12:29
+-- Dump completed on 2026-12-18 12:32:56
