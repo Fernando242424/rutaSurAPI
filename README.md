@@ -39,7 +39,7 @@ API RESTful desarrollada con **Django 6.0** y **Django REST Framework 3.18.3** p
    SECRET_KEY=cambia-esta-clave-por-una-segura
    DEBUG=True
    ALLOWED_HOSTS=127.0.0.1,localhost
-   DB_NAME=rutasur_db
+   DB_NAME=rutasur
    DB_USER=tu_usuario
    DB_PASSWORD=tu_password
    DB_HOST=127.0.0.1
@@ -127,6 +127,9 @@ Todos los endpoints usan barra final (`/`) y trabajan en formato JSON (`Accept: 
   - `costo_total` estrictamente mayor a `0`.
   - No se permiten órdenes con una categoría inactiva (`activa = false`).
   - Al marcar una orden en estado `FINALIZADA`, el diagnóstico debe tener al menos `15` caracteres.
+
+## Video demostrativo
+https://www.youtube.com/watch?v=g6VOSG2etAM
 
 ## Pruebas con Thunder Client
 
