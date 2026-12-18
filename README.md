@@ -12,7 +12,7 @@ API RESTful desarrollada con **Django 6.0** y **Django REST Framework 3.18.3** p
 
 1. **Clonar el repositorio:**
    ```bash
-   git clone [https://github.com/Fernando242424/rutaSurAPI.git](https://github.com/Fernando242424/rutaSurAPI.git)
+   git clone https://github.com/Fernando242424/rutaSurAPI.git
    cd rutaSurAPI
    ```
 
@@ -39,7 +39,7 @@ API RESTful desarrollada con **Django 6.0** y **Django REST Framework 3.18.3** p
    SECRET_KEY=cambia-esta-clave-por-una-segura
    DEBUG=True
    ALLOWED_HOSTS=127.0.0.1,localhost
-   DB_NAME=rutasur_db
+   DB_NAME=rutasur
    DB_USER=tu_usuario
    DB_PASSWORD=tu_password
    DB_HOST=127.0.0.1
@@ -64,6 +64,60 @@ Todos los endpoints usan barra final (`/`) y trabajan en formato JSON (`Accept: 
 | `/api/vehiculos/` | `GET`, `POST`, `PUT`, `PATCH`, `DELETE` | CRUD de vehículos asociados a un cliente (`ForeignKey`). |
 | `/api/ordenes/` | `GET`, `POST`, `PUT`, `PATCH`, `DELETE` | CRUD de órdenes de trabajo vinculadas a vehículo y categoría. |
 
+## Ejemplos de payload JSON
+
+**POST `/api/clientes/`**
+```json
+{
+  "rut": "12345678-5",
+  "nombre": "Cliente Demo",
+  "correo": "demo@rutasur.cl",
+  "telefono": "+56981123499"
+}
+```
+
+**POST `/api/categorias/`**
+```json
+{
+  "nombre": "Diagnóstico electrónico",
+  "descripcion": "Escaneo y diagnóstico de sistemas electrónicos",
+  "activa": true
+}
+```
+
+**POST `/api/vehiculos/`**
+```json
+{
+  "patente": "ABCD99",
+  "marca": "Toyota",
+  "modelo": "Hilux",
+  "anio": 2021,
+  "propietario": 1
+}
+```
+
+**POST `/api/ordenes/`**
+```json
+{
+  "folio": "OT-0007",
+  "vehiculo": 1,
+  "categoria": 1,
+  "diagnostico": "Revisión general de mantención preventiva",
+  "costo_total": "85000.00",
+  "estado": "INGRESADA"
+}
+```
+
+**PATCH `/api/ordenes/1/`**
+```json
+{ "estado": "FINALIZADA" }
+```
+
+**Respuesta de error (`400 Bad Request`)**
+```json
+{ "diagnostico": ["Para marcar la orden como FINALIZADA, el diagnóstico debe tener al menos 15 caracteres."] }
+```
+
 ## Reglas de negocio y validaciones (`400 Bad Request`)
 
 - **Clientes:** RUT con formato válido (incluyendo guion) y correo electrónico único.
@@ -73,6 +127,9 @@ Todos los endpoints usan barra final (`/`) y trabajan en formato JSON (`Accept: 
   - `costo_total` estrictamente mayor a `0`.
   - No se permiten órdenes con una categoría inactiva (`activa = false`).
   - Al marcar una orden en estado `FINALIZADA`, el diagnóstico debe tener al menos `15` caracteres.
+
+## Video demostrativo
+https://www.youtube.com/watch?v=g6VOSG2etAM
 
 ## Pruebas con Thunder Client
 
